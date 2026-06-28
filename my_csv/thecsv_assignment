@@ -1,0 +1,13 @@
+import pandas as pd
+import os
+
+df = pd.read_csv('my_csv/RewardsData.csv')
+
+print(df)
+
+df["Zip"] = pd.to_numeric(df["Zip"], errors='coerce')
+df["Zip"].mean()
+zip_avg = df["Zip"].mean()        # calculate the average
+df.at[1372, "Zip"] = zip_avg     # put the average INTO row 1372
+df = df.dropna(subset=["Zip"]).to_csv('my_csv/cleaned.csv', index=False)
+print("Assignment 1 completed successfully")
